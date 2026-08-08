@@ -1,0 +1,281 @@
+/* ===== Global styles for My Little Diary ===== */
+
+:root {
+  /* Soft pastel palette */
+  --blush: #f9d5e5;
+  --blush-deep: #f3b6cf;
+  --rose: #e8a0bf;
+  --dusty-rose: #d98ba9;
+  --lavender: #e6e0f0;
+  --lavender-deep: #c9b8e0;
+  --mauve: #b88fae;
+  --cream: #fdf6f0;
+  --off-white: #fffaf7;
+  --ink: #5b4a52;
+  --ink-soft: #8a7480;
+  --white: #ffffff;
+  --error: #c75b6a;
+  --error-bg: #fbe3e8;
+  --success: #6ba883;
+  --success-bg: #e4f1ea;
+
+  /* Spacing (8px system) */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 48px;
+  --sp-6: 64px;
+
+  /* Radii */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(184, 143, 174, 0.15);
+  --shadow-card: 0 8px 30px rgba(184, 143, 174, 0.2);
+  --shadow-hover: 0 12px 40px rgba(184, 143, 174, 0.3);
+
+  /* Fonts */
+  --font-body: "Georgia", "Times New Roman", serif;
+  --font-heading: "Georgia", "Times New Roman", serif;
+
+  color: var(--ink);
+  background-color: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fffaf7 0%, #fdeef4 50%, #f3e9f0 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--dusty-rose);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--mauve);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ===== Shared buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  padding: 12px 28px;
+  border-radius: var(--r-full);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blush-deep), var(--rose));
+  color: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--dusty-rose);
+  border: 1.5px solid var(--blush-deep);
+  box-shadow: var(--shadow-soft);
+}
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--blush);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #e89aa6, #d97e8e);
+  color: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ===== Shared form groups ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+}
+
+.form-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mauve);
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 16px;
+  border: 1.5px solid var(--lavender-deep);
+  border-radius: var(--r-md);
+  background: var(--off-white);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(232, 160, 191, 0.15);
+}
+
+/* ===== Banners ===== */
+.error-banner {
+  background: var(--error-bg);
+  color: var(--error);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  margin-bottom: var(--sp-3);
+  font-size: 0.95rem;
+  border: 1px solid #f0c2cb;
+}
+
+.success-banner {
+  background: var(--success-bg);
+  color: var(--success);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  margin-bottom: var(--sp-3);
+  font-size: 0.95rem;
+  border: 1px solid #c3ddcf;
+}
+
+/* ===== Page layout ===== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-body {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-3);
+  flex: 1;
+}
+
+.page-title {
+  font-size: 2.2rem;
+  color: var(--mauve);
+}
+
+.page-subtitle {
+  color: var(--ink-soft);
+  margin-top: var(--sp-1);
+  font-size: 1.05rem;
+}
+
+/* ===== Loading indicator ===== */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) 0;
+  gap: var(--sp-2);
+}
+
+.loading-hearts {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.loading-heart {
+  font-size: 1.6rem;
+  color: var(--rose);
+  animation: heart-pulse 1s ease-in-out infinite;
+}
+.loading-heart:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading-heart:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.loading-label {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ===== Responsive base ===== */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 1.7rem;
+  }
+  .page-body {
+    padding: var(--sp-3) var(--sp-2);
+  }
+}

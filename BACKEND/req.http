@@ -1,0 +1,52 @@
+### Register User
+POST http://localhost:8080/user-api/users
+Content-Type: application/json
+
+{
+    "name": "Sath",
+    "password": "12345"
+}
+
+### Login route
+POST http://localhost:8080/user-api/login
+Content-Type: application/json
+
+{
+    "name": "Sath",
+    "password": "12345"
+}
+### get all pages
+GET http://localhost:8080/diary-api/diaries
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiU2F0aCIsImlhdCI6MTc4NjE5ODA5OCwiZXhwIjoxNzg2Mjg0NDk4fQ.9IGvCQvtgZjvT6BnaaoNRCvdNjtwQHG4vOawEIpZXXs
+### create a page
+POST http://localhost:8080/diary-api/diary
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiU2F0aCIsImlhdCI6MTc4NjE5ODA5OCwiZXhwIjoxNzg2Mjg0NDk4fQ.9IGvCQvtgZjvT6BnaaoNRCvdNjtwQHG4vOawEIpZXXs
+
+{
+    "createdOn": "10/08/2026",
+    "content": "Today I worked on my Journal application and implemented the update and delete operations for diary entries.",
+    "lesson": "CRUD Operations",
+    "gratitude": "I am grateful that I am getting more comfortable with backend development."
+}
+###DO THEM
+
+### Get one diary
+GET http://localhost:8080/diary-api/diary/6a773b1a508fdf470fd5f532
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiU2F0aCIsImlhdCI6MTc4NjE5ODA5OCwiZXhwIjoxNzg2Mjg0NDk4fQ.9IGvCQvtgZjvT6BnaaoNRCvdNjtwQHG4vOawEIpZXXs
+### Update a diary
+
+PUT http://localhost:8080/diary-api/diary/6a773b1a508fdf470fd5f532
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiU2F0aCIsImlhdCI6MTc4NjE5ODA5OCwiZXhwIjoxNzg2Mjg0NDk4fQ.9IGvCQvtgZjvT6BnaaoNRCvdNjtwQHG4vOawEIpZXXs
+
+{
+    "content": "Today I learned how to create REST APIs using Express and connect them with MongoDB. I also learned how JWT connects users with their diary pages.",
+    "lesson": "REST APIs and JWT",
+    "gratitude": "I am grateful that I understood how authentication works."
+}
+
+### Delete a diary
+
+DELETE http://localhost:8080/diary-api/diary/6a773b1a508fdf470fd5f532
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiU2F0aCIsImlhdCI6MTc4NjE5ODA5OCwiZXhwIjoxNzg2Mjg0NDk4fQ.9IGvCQvtgZjvT6BnaaoNRCvdNjtwQHG4vOawEIpZXXs
